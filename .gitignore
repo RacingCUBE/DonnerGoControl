@@ -1,0 +1,6 @@
+# build output
+out/
+*.apk
+*.idsig
+# signing key - keep local only (needed to install updates over the existing app)
+*.keystore
