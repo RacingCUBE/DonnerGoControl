@@ -4,3 +4,9 @@ out/
 *.idsig
 # signing key - keep local only (needed to install updates over the existing app)
 *.keystore
+
+# PC program local files
+pc/venv/
+pc/__pycache__/
+pc/amp_log.txt
+pc/preset_names.json

@@ -4,7 +4,7 @@ Android app to control a **Donner Go** guitar amp over Bluetooth LE. It works on
 Android 11, where the official Donner Go app (v1.21) loops on the Android 12+
 Bluetooth permission request and never finds the amp.
 
-Port of the Windows program *Donner Go PC* (Python/tkinter + bleak).
+Port of the Windows program *Donner Go PC* (Python/tkinter + bleak), which is in [`pc/`](pc/).
 
 ## Features
 Presets (load, save, rename, reset), Amp model + knobs, Modulation
