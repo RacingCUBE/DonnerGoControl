@@ -20,7 +20,8 @@ echo "2/5 d8"
 "$BT/d8.bat" --release --min-api 23 --lib "$JAR" --output out/dex $(find out/classes -name '*.class')
 
 echo "3/5 aapt2 link"
-"$BT/aapt2.exe" link -o out/base.apk -I "$JAR" --manifest AndroidManifest.xml
+"$BT/aapt2.exe" compile --dir res -o out/res.zip
+"$BT/aapt2.exe" link -o out/base.apk -I "$JAR" --manifest AndroidManifest.xml out/res.zip
 (cd out/dex && jar uf0M ../base.apk classes.dex 2>/dev/null || "$JDK/bin/jar" uf ../base.apk classes.dex)
 
 echo "4/5 zipalign"

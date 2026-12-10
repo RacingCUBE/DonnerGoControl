@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Orange amp, adaptive-icon foreground (108x108, safe zone = centre 66) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.92" android:scaleY="0.92" android:pivotX="54" android:pivotY="54">
+        <path android:fillColor="#FF9800" android:pathData="M32,34 h44 a4,4 0 0 1 4,4 v34 a4,4 0 0 1 -4,4 h-44 a4,4 0 0 1 -4,-4 v-34 a4,4 0 0 1 4,-4 z" />
+        <path android:fillColor="#00000000" android:strokeColor="#FF9800" android:strokeWidth="2.5" android:pathData="M44,34 v-3 a2,2 0 0 1 2,-2 h16 a2,2 0 0 1 2,2 v3" />
+        <path android:fillColor="#2B2B2B" android:pathData="M32.5,37 h43 a1.5,1.5 0 0 1 1.5,1.5 v5 a1.5,1.5 0 0 1 -1.5,1.5 h-43 a1.5,1.5 0 0 1 -1.5,-1.5 v-5 a1.5,1.5 0 0 1 1.5,-1.5 z" />
+        <path android:fillColor="#FFCC80" android:pathData="M35,41 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 z M42,41 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 z M49,41 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 z M56,41 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 z" />
+        <path android:fillColor="#FF3D00" android:pathData="M69.7,41 a1.3,1.3 0 1 0 2.6,0 a1.3,1.3 0 1 0 -2.6,0 z" />
+        <path android:fillColor="#2B2B2B" android:pathData="M32.5,47 h43 a1.5,1.5 0 0 1 1.5,1.5 v23 a1.5,1.5 0 0 1 -1.5,1.5 h-43 a1.5,1.5 0 0 1 -1.5,-1.5 v-23 a1.5,1.5 0 0 1 1.5,-1.5 z" />
+        <path android:fillColor="#00000000" android:strokeColor="#FF9800" android:strokeWidth="2" android:pathData="M44,60 a10,10 0 1 0 20,0 a10,10 0 1 0 -20,0 z" />
+        <path android:fillColor="#00000000" android:strokeColor="#5A5A5A" android:strokeWidth="1" android:pathData="M47.5,60 a6.5,6.5 0 1 0 13,0 a6.5,6.5 0 1 0 -13,0 z" />
+        <path android:fillColor="#FF9800" android:pathData="M50.5,60 a3.5,3.5 0 1 0 7,0 a3.5,3.5 0 1 0 -7,0 z" />
+    </group>
+</vector>
