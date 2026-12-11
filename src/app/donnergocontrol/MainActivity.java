@@ -687,6 +687,28 @@ public class MainActivity extends Activity {
         slider(parent, () -> label, () -> new int[]{g, p, s}, () -> max, null);
     }
 
+    interface BoolSup {
+        boolean get();
+    }
+
+    interface BoolUse {
+        void use(boolean v);
+    }
+
+    /** Checkbox with its own get/set logic. */
+    void onOff(LinearLayout parent, String label, BoolSup isOn, BoolUse set) {
+        CheckBox cb = new CheckBox(this);
+        cb.setText(label);
+        cb.setTextSize(16);
+        cb.setPadding(dp(4), dp(8), 0, dp(8));
+        cb.setOnClickListener(v -> {
+            if (connected) set.use(cb.isChecked());
+            refreshAll();
+        });
+        parent.addView(cb);
+        refreshers.add(() -> cb.setChecked(isOn.get()));
+    }
+
     void onOff(LinearLayout parent, String label, int g, int p, int s) {
         CheckBox cb = new CheckBox(this);
         cb.setText(label);
@@ -714,16 +736,36 @@ public class MainActivity extends Activity {
         }
     }
 
+    // The amp has ONE modulation slot (mode byte: 0 = off, 1..5 = type), so only one
+    // modulation effect can run at a time. Like the Donner app, "off" remembers the
+    // type and switching on again restores it.
+    int lastMod = 1;
+
+    /** Modulation type shown on the page: the active one, or the last one used while off. */
+    int modType() {
+        int m = Math.min(get(2, 6, 0), 5);
+        if (m > 0) lastMod = m;
+        return lastMod;
+    }
+
     void buildMod() {
         LinearLayout f = page("Modulation");
         heading(f, "Modulation");
-        choice(f, MOD_MODES, 3, () -> get(2, 6, 0), n -> send(2, 6, 0, n));
+        onOff(f, "Modulation on", () -> get(2, 6, 0) != 0, on -> send(2, 6, 0, on ? modType() : 0));
+        String[] types = java.util.Arrays.copyOfRange(MOD_MODES, 1, MOD_MODES.length);
+        choice(f, types, 3, () -> get(2, 6, 0) - 1, n -> {
+            int t = n + 1;
+            send(2, 6, 0, get(2, 6, 0) == t ? 0 : t);   // tap the active effect again = off
+            if (t > 0) lastMod = t;
+        });
+        note(f, "Only one modulation effect can run at a time (the amp has one modulation slot). "
+                + "Tap the lit effect again to turn it off.");
         for (int k = 0; k < 3; k++) {
             final int kk = k;
             slider(f,
-                    () -> MOD_LABELS[Math.min(get(2, 6, 0), 5)][kk],
-                    () -> new int[]{2, get(2, 6, 0), kk},
-                    () -> MOD_MAX[Math.min(get(2, 6, 0), 5)][kk],
+                    () -> MOD_LABELS[modType()][kk],
+                    () -> new int[]{2, modType(), kk},
+                    () -> MOD_MAX[modType()][kk],
                     () -> get(2, 6, 0));
         }
     }

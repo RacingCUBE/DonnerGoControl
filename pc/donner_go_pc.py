@@ -325,30 +325,51 @@ class App:
         self.send(1, 6, 0, self.amp_model.get())
         self.refresh_all()
 
+    # The amp has ONE modulation slot (mode byte: 0 = off, 1..5 = type), so only one
+    # modulation effect can run at a time. Like the Donner app, "off" remembers the
+    # type and switching on again restores it.
     def build_mod(self, nb):
         f = ttk.Frame(nb, padding=10)
         nb.add(f, text="Modulation")
-        self.mod_mode = tk.IntVar()
+        self.mod_on = tk.BooleanVar()
+        self.mod_type = tk.IntVar(value=1)   # shown type: active one, or last used while off
+        ttk.Checkbutton(f, text="Modulation on", variable=self.mod_on,
+                        command=self.on_mod_switch).grid(row=0, column=0, sticky="w", padx=8)
         modes = ttk.Frame(f)
-        modes.grid(row=0, column=0, sticky="w", pady=(0, 10))
-        for i, name in enumerate(MOD_MODES):
-            ttk.Radiobutton(modes, text=name, value=i, variable=self.mod_mode,
-                            command=self.on_mod_mode).pack(side="left", padx=6)
+        modes.grid(row=1, column=0, sticky="w", pady=(4, 2))
+        for i, name in enumerate(MOD_MODES[1:], start=1):
+            ttk.Radiobutton(modes, text=name, value=i, variable=self.mod_type,
+                            command=self.on_mod_type).pack(side="left", padx=6)
+        ttk.Label(f, text="Only one modulation effect can run at a time (the amp has one modulation slot). "
+                          "Click the selected effect again to turn it off.",
+                  foreground="gray").grid(row=2, column=0, sticky="w", padx=8, pady=(0, 8))
         self.mod_widgets = []
         for k in range(3):
-            lab, sc, _ = self.slider(f, "", lambda k=k: (2, self.mod_mode.get(), k), 50, row=1 + k)
+            lab, sc, _ = self.slider(f, "", lambda k=k: (2, self.mod_type.get(), k), 50, row=3 + k)
             self.mod_widgets.append((lab, sc))
-        self.widgets.insert(0, lambda: self.mod_mode.set(self.amp.get((2, 6, 0))))
+        self.widgets.insert(0, self.sync_mod)
         self.widgets.append(self.relabel_mod)
 
+    def sync_mod(self):
+        m = min(self.amp.get((2, 6, 0), 0), 5)
+        self.mod_on.set(m != 0)
+        if m:
+            self.mod_type.set(m)
+
     def relabel_mod(self):
-        knobs = MOD_KNOBS.get(self.mod_mode.get(), MOD_KNOBS[0])
+        knobs = MOD_KNOBS.get(self.mod_type.get(), MOD_KNOBS[1])
         for (lab, sc), (name, mx) in zip(self.mod_widgets, knobs):
             lab.configure(text=name)
-            sc.configure(to=mx, state="disabled" if self.mod_mode.get() == 0 else "normal")
+            sc.configure(to=mx, state="normal" if self.mod_on.get() else "disabled")
 
-    def on_mod_mode(self):
-        self.send(2, 6, 0, self.mod_mode.get())
+    def on_mod_switch(self):
+        self.send(2, 6, 0, self.mod_type.get() if self.mod_on.get() else 0)
+        self.refresh_all()
+
+    def on_mod_type(self):
+        t = self.mod_type.get()
+        # clicking the effect that is already running turns modulation off
+        self.send(2, 6, 0, 0 if self.amp.get((2, 6, 0), 0) == t else t)
         self.refresh_all()
 
     def build_eq(self, nb):
